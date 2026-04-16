@@ -1,0 +1,98 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    queries: "internal/storage/pg/queries/users"
+    schema: "internal/storage/pg/migrations"
+    gen:
+      go:
+        package: "users"
+        out: "internal/storage/pg/generated/users"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_interface: true
+        emit_empty_slices: true
+        emit_pointers_for_null_types: true
+  - engine: "postgresql"
+    queries: "internal/storage/pg/queries/apikeys"
+    schema: "internal/storage/pg/migrations"
+    gen:
+      go:
+        package: "apikeys"
+        out: "internal/storage/pg/generated/apikeys"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_interface: true
+        emit_empty_slices: true
+        emit_pointers_for_null_types: true
+  - engine: "postgresql"
+    queries: "internal/storage/pg/queries/services"
+    schema: "internal/storage/pg/migrations"
+    gen:
+      go:
+        package: "services"
+        out: "internal/storage/pg/generated/services"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_interface: true
+        emit_empty_slices: true
+        emit_pointers_for_null_types: true
+  - engine: "postgresql"
+    queries: "internal/storage/pg/queries/projects"
+    schema: "internal/storage/pg/migrations"
+    gen:
+      go:
+        package: "projects"
+        out: "internal/storage/pg/generated/projects"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_interface: true
+        emit_empty_slices: true
+        emit_pointers_for_null_types: true
+  - engine: "postgresql"
+    queries: "internal/storage/pg/queries/githubcreds"
+    schema: "internal/storage/pg/migrations"
+    gen:
+      go:
+        package: "githubcreds"
+        out: "internal/storage/pg/generated/githubcreds"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_interface: true
+        emit_empty_slices: true
+        emit_pointers_for_null_types: true
+  - engine: "postgresql"
+    queries: "internal/storage/pg/queries/resources"
+    schema: "internal/storage/pg/migrations"
+    gen:
+      go:
+        package: "resources"
+        out: "internal/storage/pg/generated/resources"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_interface: true
+        emit_empty_slices: true
+        emit_pointers_for_null_types: true
+  - engine: "postgresql"
+    queries: "internal/storage/pg/queries/internalrepos"
+    schema: "internal/storage/pg/migrations"
+    gen:
+      go:
+        package: "internalrepos"
+        out: "internal/storage/pg/generated/internalrepos"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_interface: true
+        emit_empty_slices: true
+        emit_pointers_for_null_types: true
+  - engine: "postgresql"
+    queries: "internal/storage/pg/queries/dnsrecords"
+    schema: "internal/storage/pg/migrations"
+    gen:
+      go:
+        package: "dnsrecords"
+        out: "internal/storage/pg/generated/dnsrecords"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_interface: true
+        emit_empty_slices: true
+        emit_pointers_for_null_types: true
