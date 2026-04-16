@@ -1,0 +1,31 @@
+---
+- name: Add or reconcile a run node
+  hosts: "{{ target | default(ansible_limit | default('run')) }}"
+  become: true
+  roles:
+    - role: common
+    - role: vswitch
+      when: is_dedicated | default(false) | bool
+    - role: k3s_agent
+    - role: gvisor
+    - role: registry_client
+    - role: firewall
+
+  post_tasks:
+    - name: Wait for node to report Ready
+      command: >-
+        k3s kubectl get node {{ inventory_hostname }}
+        -o jsonpath='{.status.conditions[?(@.type=="Ready")].status}'
+      register: node_status
+      changed_when: false
+      retries: 12
+      delay: 10
+      until: node_status.stdout == "True"
+      delegate_to: "{{ groups['ctrl'][0] }}"
+
+    - name: Hetzner LB reminder
+      debug:
+        msg: >-
+          {{ inventory_hostname }} is Ready.
+          Add {{ hostvars[inventory_hostname].private_ip }} as a target in the Hetzner LB ({{ hetzner_lb_name }}) via Hetzner Console.
+          No Cloudflare changes needed — Cloudflare LB points to the Hetzner LB, which distributes across all run-pool targets.
