@@ -1,0 +1,5 @@
+---
+git_server_storage_path: /mnt/git-repos
+loki_storage_size: 500Gi
+grafana_storage_size: 50Gi
+prometheus_retention: 30d
