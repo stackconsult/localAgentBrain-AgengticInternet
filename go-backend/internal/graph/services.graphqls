@@ -1,0 +1,49 @@
+extend type Query {
+  listServices(first: Int, after: String): ServiceConnection! @isAuthenticated
+  serviceDetails(id: ID!): Service @isAuthenticated
+}
+
+extend type Mutation {
+  deleteService(name: String!, project: String): DeleteServiceResult! @isAuthenticated
+}
+
+type DeleteServiceResult {
+  serviceId: ID!
+  name: String!
+  message: String!
+}
+
+type ServiceConnection {
+  nodes: [Service!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+type Service {
+  id: ID!
+  projectId: ID!
+  name: String
+  repo: String!
+  branch: String!
+  buildStatus: String!
+  runtimeStatus: String
+  errorMessage: String
+  envVars: [EnvVar!]!
+  fqdn: String
+  memory: String!
+  vcpus: String!
+  createdAt: Time!
+  updatedAt: Time!
+}
+
+type EnvVar {
+  key: String!
+  value: String!
+}
