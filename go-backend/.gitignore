@@ -1,0 +1,8 @@
+.env
+keys/*
+go-backend/server
+go-backend/worker
+server
+worker
+.gocache
+go-backend/keys/*
