@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.9', '3.10', '3.11']
+        node-version: ['18', '20']
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Set up Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        if [ -f webhook/python/requirements.txt ]; then pip install -r webhook/python/requirements.txt; fi
+    
+    - name: Install Node dependencies
+      run: |
+        if [ -f webhook/node/package.json ]; then cd webhook/node && npm install; fi
+    
+    - name: Run Python tests
+      run: |
+        if [ -f webhook/python/app.py ]; then python -m py_compile webhook/python/app.py; fi
+    
+    - name: Run Node tests
+      run: |
+        if [ -f webhook/node/server.js ]; then cd webhook/node && npm test; fi

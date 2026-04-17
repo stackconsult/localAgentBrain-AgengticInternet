@@ -1,0 +1,16 @@
+name: windsorfer-github
+github:
+  server: https://github.com
+  auth_method: github_app # or personal_token
+  personal_token_env: WINDSURFER_PERSONAL_TOKEN
+  app:
+    id: ${WINDSURFER_GITHUB_APP_ID}
+    private_key_path: ${WINDSURFER_GITHUB_APP_PRIVATE_KEY_PATH}
+webhook:
+  url: ${WINDSURFER_WEBHOOK_URL}
+  secret_env: GITHUB_APP_WEBHOOK_SECRET
+agent_integration:
+  enable_agent_callbacks: true
+  agent_callback_url: https://your-windsurfer.example.com/agents/callback
+logging:
+  level: INFO

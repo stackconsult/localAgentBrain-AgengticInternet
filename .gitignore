@@ -11,4 +11,26 @@ infra/ansible/.vault_pass
 
 # Product pitches (private)
 PRODUCT_PITCH*
-.vault_passgo-backend/envs.json
+.vault_pass
+go-backend/envs.json
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Environment variables
+.env
+.env.local
+.env.*.local

@@ -1,0 +1,6 @@
+- [ ] Create Fine-Grained Personal Access Token and add to repo secret: GITHUB_PAT
+- [ ] Create GitHub App "Cascade Windsurfer App" and store private key in repo secret: GITHUB_APP_PRIVATE_KEY
+- [ ] Add App metadata to secrets: GITHUB_APP_ID, GITHUB_APP_INSTALLATION_ID, GITHUB_APP_WEBHOOK_SECRET
+- [ ] Add repo secrets: GITHUB_APP_PRIVATE_KEY, GITHUB_APP_ID, GITHUB_APP_INSTALLATION_ID, GITHUB_APP_WEBHOOK_SECRET, DOCKER_REGISTRY_TOKEN (if used)
+- [ ] Deploy webhook server (node or python) to a public endpoint and update App webhook URL
+- [ ] Configure Windsurfer UI: connect to GitHub using App or PAT and set webhook URL/secret
