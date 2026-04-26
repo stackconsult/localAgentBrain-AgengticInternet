@@ -1,0 +1,45 @@
+# COMMIT_MAP.yaml
+# Commit tracking for branch governance
+# Append-only record of all commits with metadata
+# Format: Each commit is an entry with hash, date, author, message, files_changed
+
+repository: localAgentBrain-AgengticInternet
+branch: local-agent-brain-scaffold
+last_updated: 2026-04-26
+journal_tag: JOURNAL-2026-04-26-step3-execution
+
+# Commit entries - append only, never delete or modify
+commits:
+  - hash: "f990546"
+    date: 2026-04-25
+    author: "Unknown"
+    message: "Initial commit"
+    files_changed: []
+    splinter: initialization
+
+  - hash: "452b76a"
+    date: 2026-04-25
+    author: "Unknown"
+    message: "feat: Add Local Agent Brain scaffold files"
+    files_changed: []
+    splinter: scaffold
+
+  - hash: "78a2e1a"
+    date: 2026-04-25
+    author: "Unknown"
+    message: "chore: Add traderx code workspace configuration"
+    files_changed: []
+    splinter: workspace-config
+
+  - hash: "7d5508c"
+    date: 2026-04-26
+    author: "StackConsulting Agent"
+    message: "feat: Add BRANCH_REPO_MAP.yaml for Step 2 Branch Governance Surface"
+    files_changed:
+      - BRANCH_REPO_MAP.yaml
+    splinter: branch-governance-surface
+
+# Stats
+total_commits: 4
+last_commit_hash: "7d5508c"
+first_commit_date: "2026-04-25"
