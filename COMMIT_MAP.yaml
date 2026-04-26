@@ -56,7 +56,15 @@ commits:
       - BRANCH_REPO_MAP.yaml
     splinter: commit-governance-surface
 
+  - hash: "d4c3505"
+    date: 2026-04-26
+    author: "StackConsulting Agent"
+    message: "fix: Update COMMIT_MAP with missing Step 3 commits from audit"
+    files_changed:
+      - COMMIT_MAP.yaml
+    splinter: audit-fix
+
 # Stats
-total_commits: 6
-last_commit_hash: "af2da0c"
+total_commits: 7
+last_commit_hash: "d4c3505"
 first_commit_date: "2026-04-25"
