@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"name": "traderx",
+			"path": "../traderx"
+		}
+	],
+	"settings": {
+		"diffEditor.renderSideBySide": true
+	},
+	"workbenchMode": "windsurf-agent-window"
+}
