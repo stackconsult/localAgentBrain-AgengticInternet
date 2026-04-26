@@ -80,8 +80,8 @@ files:
 
   - path: BRANCH_REPO_MAP.yaml
     status: active
-    journal_tag: JOURNAL-2026-04-26-step2-execution
-    commit_hash: 7d5508c
+    journal_tag: JOURNAL-2026-04-26-audit-fix
+    commit_hash: b07e25d
     splinter: branch-governance-surface
 
   - path: COMMIT_MAP.yaml
