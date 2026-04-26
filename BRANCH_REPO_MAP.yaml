@@ -86,8 +86,8 @@ files:
 
   - path: COMMIT_MAP.yaml
     status: active
-    journal_tag: JOURNAL-2026-04-26-step3-execution
-    commit_hash: 47de95d
+    journal_tag: JOURNAL-2026-04-26-audit-fix
+    commit_hash: b689ce5
     splinter: commit-governance-surface
 
 splinters:
