@@ -39,7 +39,24 @@ commits:
       - BRANCH_REPO_MAP.yaml
     splinter: branch-governance-surface
 
+  - hash: "47de95d"
+    date: 2026-04-26
+    author: "StackConsulting Agent"
+    message: "feat: Add COMMIT_MAP.yaml for Step 3 Commit Governance Surface"
+    files_changed:
+      - BRANCH_REPO_MAP.yaml
+      - COMMIT_MAP.yaml
+    splinter: commit-governance-surface
+
+  - hash: "af2da0c"
+    date: 2026-04-26
+    author: "StackConsulting Agent"
+    message: "fix: Update COMMIT_MAP entry with actual commit hash"
+    files_changed:
+      - BRANCH_REPO_MAP.yaml
+    splinter: commit-governance-surface
+
 # Stats
-total_commits: 4
-last_commit_hash: "7d5508c"
+total_commits: 6
+last_commit_hash: "af2da0c"
 first_commit_date: "2026-04-25"
